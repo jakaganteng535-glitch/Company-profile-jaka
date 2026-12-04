@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Nama Perusahaan - Company Profile</title>
+<meta name="description" content="Profil PT Nama Perusahaan: tentang kami, layanan, dan kontak.">
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --ink: #17203a;
+    --muted: #5a6580;
+    --line: #dde3ef;
+    --brand: #1f3f9e;
+    --brand-ink: #ffffff;
+    --soft: #e6ecfb;
+    --accent: #e8a317;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1424;
+      --surface: #171e34;
+      --ink: #e8ecf7;
+      --muted: #9aa6c4;
+      --line: #28324f;
+      --brand: #7d9cff;
+      --brand-ink: #0f1424;
+      --soft: #1d2745;
+      --accent: #f2b53a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 64px 0; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  h2 { font-size: 1.8rem; margin-bottom: 12px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); max-width: 60ch; }
+
+  header { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; }
+  .logo b { color: var(--accent); }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; padding: 4px 0; }
+  nav a:hover { color: var(--brand); }
+
+  .hero { padding: 80px 0 72px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .hero h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); max-width: 18ch; letter-spacing: -.02em; }
+  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 56ch; margin: 18px 0 28px; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; background: var(--brand); color: var(--brand-ink); margin-right: 10px;
+  }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+  .about { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .about { grid-template-columns: 1.2fr 1fr; } }
+  .box { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
+  .box + .box { margin-top: 12px; }
+  .box h3 { font-size: 1rem; margin-bottom: 6px; }
+  .box p, .box ul { color: var(--muted); margin: 0; }
+  .box ul { padding-left: 18px; }
+
+  .band { background: var(--soft); }
+  .services { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 24px; }
+  .svc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; }
+  .svc h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--brand); }
+  .svc p { color: var(--muted); margin: 0; }
+
+  .why { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .why li { padding-left: 14px; border-left: 3px solid var(--brand); }
+  .why strong { display: block; }
+  .why span { color: var(--muted); }
+
+  .contact { display: grid; gap: 28px; grid-template-columns: 1fr; margin-top: 24px; }
+  @media (min-width: 760px) { .contact { grid-template-columns: 1fr 1fr; } }
+  dl { margin: 0; }
+  dt { font-weight: 600; margin-top: 12px; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 0; color: var(--muted); }
+  form { display: grid; gap: 10px; }
+  label { font-weight: 600; font-size: .9rem; }
+  input, textarea {
+    width: 100%; font: inherit; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+  }
+  button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: .9rem; background: var(--surface); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#beranda">Nama<b>Perusahaan</b></a>
+    <nav aria-label="Menu utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="wrap">
+      <h1>Solusi tepercaya untuk kebutuhan bisnis Anda</h1>
+      <p>PT Nama Perusahaan melayani klien sejak 2015 dengan layanan yang rapi, tepat waktu, dan mudah dipantau.</p>
+      <a class="btn" href="#kontak">Hubungi kami</a>
+      <a class="btn alt" href="#layanan">Lihat layanan</a>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="wrap about">
+      <div>
+        <h2>Tentang kami</h2>
+        <p class="lead">PT Nama Perusahaan didirikan pada 2015 di [Kota]. Kami bergerak di bidang [bidang usaha] dan telah mengerjakan lebih dari [jumlah] proyek untuk klien di berbagai sektor.</p>
+        <p class="lead">Tim kami terdiri dari [jumlah] profesional yang bekerja langsung dengan klien dari perencanaan sampai serah terima.</p>
+      </div>
+      <div>
+        <div class="box">
+          <h3>Visi</h3>
+          <p>Menjadi mitra pilihan utama bagi bisnis yang ingin tumbuh dengan layanan berkualitas.</p>
+        </div>
+        <div class="box">
+          <h3>Misi</h3>
+          <ul>
+            <li>Memberikan layanan yang jelas dan terukur.</li>
+            <li>Menjaga komunikasi terbuka dengan klien.</li>
+            <li>Mengembangkan kompetensi tim secara berkelanjutan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="band">
+    <div class="wrap">
+      <h2>Layanan</h2>
+      <p class="lead">Tiga layanan utama kami. Ganti sesuai bidang usaha perusahaan.</p>
+      <div class="services">
+        <article class="svc">
+          <h3>Layanan Pertama</h3>
+          <p>Jelaskan layanan ini dalam satu atau dua kalimat: apa yang dikerjakan dan manfaatnya bagi klien.</p>
+        </article>
+        <article class="svc">
+          <h3>Layanan Kedua</h3>
+          <p>Jelaskan layanan ini dalam satu atau dua kalimat: apa yang dikerjakan dan manfaatnya bagi klien.</p>
+        </article>
+        <article class="svc">
+          <h3>Layanan Ketiga</h3>
+          <p>Jelaskan layanan ini dalam satu atau dua kalimat: apa yang dikerjakan dan manfaatnya bagi klien.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="keunggulan">
+    <div class="wrap">
+      <h2>Mengapa memilih kami</h2>
+      <ul class="why">
+        <li><strong>Berpengalaman</strong><span>Lebih dari sepuluh tahun melayani klien.</span></li>
+        <li><strong>Tepat waktu</strong><span>Jadwal kerja disepakati di awal dan dipantau bersama.</span></li>
+        <li><strong>Harga transparan</strong><span>Rincian biaya jelas sebelum pekerjaan dimulai.</span></li>
+        <li><strong>Dukungan purna jual</strong><span>Tim kami tetap siap membantu setelah proyek selesai.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kontak" class="band">
+    <div class="wrap">
+      <h2>Kontak</h2>
+      <div class="contact">
+        <dl>
+          <dt>Alamat</dt><dd>Jl. Contoh No. 123, [Kota], [Provinsi]</dd>
+          <dt>Telepon</dt><dd>(021) 1234 5678</dd>
+          <dt>Email</dt><dd>info@namaperusahaan.co.id</dd>
+          <dt>Jam kerja</dt><dd>Senin sampai Jumat, 08.00 sampai 17.00</dd>
+        </dl>
+        <form action="mailto:info@namaperusahaan.co.id" method="post" enctype="text/plain">
+          <div><label for="nama">Nama</label><input id="nama" name="nama" required></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+          <div><label for="pesan">Pesan</label><textarea id="pesan" name="pesan" rows="4" required></textarea></div>
+          <button class="btn" type="submit">Kirim pesan</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 PT Nama Perusahaan. Hak cipta dilindungi.</div>
+</footer>
+
+</body>
+</html>
